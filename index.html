@@ -1,0 +1,667 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0f766e" />
+  <title>云南还是川西？四人自驾旅行决策指南</title>
+  <style>
+    :root{
+      --ink:#162033;
+      --muted:#627087;
+      --line:#dce4ec;
+      --paper:#f7fafc;
+      --white:#fff;
+      --yn:#0f766e;
+      --yn-soft:#e7f6f3;
+      --yn-2:#f59e0b;
+      --cx:#315b7d;
+      --cx-soft:#eaf1f7;
+      --cx-2:#6b7280;
+      --warn:#9a6700;
+      --warn-bg:#fff8df;
+      --shadow:0 16px 40px rgba(29,45,68,.10);
+      --radius:22px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      color:var(--ink);
+      background:
+        radial-gradient(circle at 10% 0%, rgba(15,118,110,.10), transparent 28rem),
+        radial-gradient(circle at 95% 14%, rgba(49,91,125,.10), transparent 30rem),
+        var(--paper);
+      font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB",
+      "Microsoft YaHei",Arial,sans-serif;
+      line-height:1.72;
+    }
+    a{color:inherit}
+    .topbar{
+      position:sticky; top:0; z-index:30;
+      backdrop-filter:blur(18px);
+      background:rgba(247,250,252,.88);
+      border-bottom:1px solid rgba(220,228,236,.8);
+    }
+    .topbar-inner{
+      width:min(1180px,calc(100% - 32px)); margin:auto;
+      display:flex; align-items:center; justify-content:space-between; gap:20px;
+      min-height:62px;
+    }
+    .brand{font-weight:900; letter-spacing:.02em}
+    nav{display:flex; gap:6px; overflow:auto; white-space:nowrap; padding:8px 0}
+    nav a{
+      text-decoration:none; color:var(--muted); font-size:14px;
+      padding:8px 11px; border-radius:999px;
+    }
+    nav a:hover{background:#fff; color:var(--ink)}
+    .wrap{width:min(1180px,calc(100% - 32px)); margin:auto}
+    .hero{padding:68px 0 34px}
+    .eyebrow{
+      display:inline-flex; align-items:center; gap:8px;
+      background:#fff; border:1px solid var(--line);
+      color:var(--muted); padding:8px 12px; border-radius:999px; font-size:14px;
+      box-shadow:0 8px 24px rgba(29,45,68,.06);
+    }
+    h1{
+      font-size:clamp(38px,7vw,76px); line-height:1.06;
+      margin:22px 0 18px; letter-spacing:-.055em;
+    }
+    .hero-lead{
+      max-width:900px; font-size:clamp(17px,2.2vw,22px);
+      color:var(--muted); margin:0 0 28px;
+    }
+    .hero-actions{display:flex; flex-wrap:wrap; gap:12px}
+    .btn{
+      border:0; cursor:pointer; text-decoration:none; font-weight:800;
+      padding:12px 17px; border-radius:14px; display:inline-flex; align-items:center; gap:8px;
+      transition:.2s transform,.2s box-shadow;
+    }
+    .btn:hover{transform:translateY(-2px)}
+    .btn-primary{background:var(--ink); color:#fff; box-shadow:0 10px 24px rgba(22,32,51,.18)}
+    .btn-light{background:#fff; color:var(--ink); border:1px solid var(--line)}
+    .hero-grid{
+      margin-top:44px; display:grid; grid-template-columns:1fr 1fr; gap:18px;
+    }
+    .destination-card{
+      min-height:350px; border-radius:28px; overflow:hidden; position:relative;
+      box-shadow:var(--shadow); color:#fff; isolation:isolate;
+    }
+    .destination-card::after{
+      content:""; position:absolute; inset:0; z-index:-1;
+      background:linear-gradient(180deg,rgba(2,12,23,.06),rgba(2,12,23,.73));
+    }
+    .destination-card.yn{
+      background:
+        linear-gradient(135deg,rgba(13,148,136,.78),rgba(245,158,11,.32)),
+        radial-gradient(circle at 72% 28%,rgba(255,255,255,.35),transparent 20%),
+        linear-gradient(150deg,#58b7ad 0 38%,#8fd3c7 38% 50%,#506f79 50% 68%,#173b3c 68%);
+    }
+    .destination-card.cx{
+      background:
+        linear-gradient(135deg,rgba(37,99,235,.26),rgba(17,24,39,.20)),
+        radial-gradient(circle at 72% 20%,rgba(255,255,255,.55),transparent 17%),
+        linear-gradient(150deg,#88a8c0 0 32%,#e7eef4 32% 44%,#667887 44% 61%,#293b45 61%);
+    }
+    .mountain-art{
+      position:absolute; inset:auto 0 0; height:66%; z-index:-1; opacity:.95;
+    }
+    .destination-content{position:absolute; inset:auto 26px 24px}
+    .destination-tag{
+      display:inline-block; font-size:12px; font-weight:800; letter-spacing:.08em;
+      padding:7px 10px; border-radius:999px; background:rgba(255,255,255,.18);
+      backdrop-filter:blur(8px);
+    }
+    .destination-card h2{font-size:34px; margin:12px 0 8px}
+    .destination-card p{margin:0; color:rgba(255,255,255,.88)}
+    section{padding:58px 0}
+    .section-head{max-width:860px; margin-bottom:25px}
+    .section-kicker{
+      font-size:13px; font-weight:900; letter-spacing:.14em; text-transform:uppercase;
+      color:var(--muted);
+    }
+    h2.section-title{
+      font-size:clamp(28px,4vw,46px); line-height:1.15; letter-spacing:-.035em;
+      margin:8px 0 10px;
+    }
+    .section-desc{color:var(--muted); margin:0; font-size:17px}
+    .notice{
+      background:var(--warn-bg); border:1px solid #f2dfa4; color:#654b00;
+      border-radius:18px; padding:17px 19px; margin:22px 0;
+    }
+    .cards-3{display:grid; grid-template-columns:repeat(3,1fr); gap:16px}
+    .info-card{
+      background:#fff; border:1px solid var(--line); border-radius:var(--radius);
+      padding:22px; box-shadow:0 9px 30px rgba(29,45,68,.06);
+    }
+    .info-card .icon{font-size:29px}
+    .info-card h3{margin:8px 0 7px; font-size:20px}
+    .info-card p{margin:0; color:var(--muted)}
+    .split{
+      display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:20px;
+    }
+    .panel{
+      background:#fff; border:1px solid var(--line); border-radius:26px;
+      padding:25px; box-shadow:0 12px 34px rgba(29,45,68,.06);
+    }
+    .panel.yn{border-top:6px solid var(--yn)}
+    .panel.cx{border-top:6px solid var(--cx)}
+    .panel h3{font-size:25px; margin:0 0 8px}
+    .panel .subtitle{color:var(--muted); margin:0 0 18px}
+    .route-line{
+      display:flex; gap:0; align-items:center; overflow:auto; padding:7px 0 14px;
+    }
+    .route-node{
+      min-width:max-content; background:#f6f8fb; border:1px solid var(--line);
+      border-radius:999px; padding:8px 11px; font-size:14px; font-weight:800;
+    }
+    .route-arrow{padding:0 7px; color:#93a1b2; font-weight:900}
+    .definition{
+      border-left:4px solid var(--line); padding:2px 0 2px 14px; margin:16px 0;
+    }
+    .definition strong{display:block; font-size:17px}
+    .definition span{color:var(--muted)}
+    .timeline{display:grid; gap:12px}
+    .day{
+      display:grid; grid-template-columns:54px 1fr; gap:13px; align-items:start;
+      border:1px solid var(--line); border-radius:17px; padding:13px; background:#fff;
+    }
+    .day-num{
+      width:48px; height:48px; display:grid; place-items:center; border-radius:14px;
+      font-weight:900; color:#fff;
+    }
+    .yn .day-num{background:var(--yn)}
+    .cx .day-num{background:var(--cx)}
+    .day h4{margin:0 0 3px; font-size:16px}
+    .day p{margin:0; color:var(--muted); font-size:14px}
+    .badge{
+      display:inline-block; border-radius:999px; padding:4px 8px;
+      font-size:11px; font-weight:900; margin-left:5px; vertical-align:2px;
+    }
+    .badge-keep{background:#eaf7ee;color:#1b6b39}
+    .badge-drop{background:#f1f4f7;color:#66758a}
+    .table-wrap{
+      overflow:auto; background:#fff; border:1px solid var(--line);
+      border-radius:22px; box-shadow:0 12px 34px rgba(29,45,68,.06);
+    }
+    table{border-collapse:collapse; width:100%; min-width:880px}
+    th,td{padding:15px 17px; border-bottom:1px solid var(--line); vertical-align:top; text-align:left}
+    th{position:sticky; top:62px; background:#f7fafc; z-index:2; font-size:14px}
+    th:first-child{width:18%}
+    td:first-child{font-weight:850}
+    tr:last-child td{border-bottom:0}
+    .yes{color:#0f766e;font-weight:800}
+    .strong{color:#315b7d;font-weight:800}
+    details{
+      background:#fff; border:1px solid var(--line); border-radius:17px; padding:0 17px;
+    }
+    details+details{margin-top:10px}
+    summary{cursor:pointer; font-weight:850; padding:15px 0}
+    details p{color:var(--muted); margin:0 0 17px}
+    .decision-grid{display:grid; grid-template-columns:1fr 1fr; gap:16px}
+    .decision-card{
+      border-radius:24px; padding:23px; border:1px solid var(--line); background:#fff;
+    }
+    .decision-card h3{margin:0 0 8px;font-size:24px}
+    .decision-card ul{padding-left:20px;margin:12px 0;color:var(--muted)}
+    .quiz{
+      margin-top:24px; background:#101827; color:#fff; border-radius:28px; padding:26px;
+      box-shadow:var(--shadow);
+    }
+    .quiz h3{margin:0 0 7px;font-size:26px}
+    .quiz p{color:#c5d0de}
+    .quiz-options{display:grid; grid-template-columns:repeat(2,1fr); gap:10px}
+    .quiz button{
+      text-align:left; color:#fff; cursor:pointer; border-radius:15px; padding:14px;
+      border:1px solid rgba(255,255,255,.18); background:rgba(255,255,255,.07);
+    }
+    .quiz button:hover,.quiz button.active{background:rgba(255,255,255,.17)}
+    #result{
+      margin-top:17px; border-top:1px solid rgba(255,255,255,.15); padding-top:17px;
+      font-size:17px; font-weight:800;
+    }
+    .sources{font-size:13px; color:var(--muted)}
+    .sources li{margin-bottom:7px}
+    footer{padding:38px 0 60px;color:var(--muted);font-size:13px}
+    .print-note{display:none}
+    @media(max-width:800px){
+      .topbar-inner{display:block}
+      .brand{padding-top:12px}
+      nav{padding-bottom:10px}
+      .hero{padding-top:40px}
+      .hero-grid,.split,.decision-grid,.cards-3{grid-template-columns:1fr}
+      .destination-card{min-height:300px}
+      th{top:107px}
+      .quiz-options{grid-template-columns:1fr}
+    }
+    @media print{
+      .topbar,.hero-actions,.quiz{display:none!important}
+      body{background:#fff}
+      .wrap{width:100%}
+      section{page-break-inside:avoid}
+      .print-note{display:block}
+      .panel,.info-card,.table-wrap{box-shadow:none}
+    }
+  </style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">四人旅行决策页</div>
+    <nav aria-label="页面导航">
+      <a href="#first">先看结论</a>
+      <a href="#yunnan">云南</a>
+      <a href="#west-sichuan">川西</a>
+      <a href="#compare">详细对比</a>
+      <a href="#glossary">名词解释</a>
+      <a href="#decision">怎么选</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <span class="eyebrow">📅 计划时间：8月10日前后 · ⏱ 约7—9天 · 🚙 四人租车自驾</span>
+      <h1>云南还是川西？<br>先看懂，再决定。</h1>
+      <p class="hero-lead">
+        这不是一份只堆地名的攻略。它会把每个地方到底是什么、每天实际在做什么、
+        自驾有多累、8月天气会怎样影响行程，以及两种旅行最后会带来什么感受讲清楚。
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#compare">直接看详细对比</a>
+        <button class="btn btn-light" onclick="copySummary()">复制群聊摘要</button>
+        <button class="btn btn-light" onclick="window.print()">打印 / 另存为PDF</button>
+      </div>
+
+      <div class="hero-grid">
+        <article class="destination-card yn">
+          <svg class="mountain-art" viewBox="0 0 800 400" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M0 310 L155 135 L260 250 L390 100 L520 245 L635 165 L800 300 L800 400 L0 400Z" fill="rgba(12,59,61,.78)"/>
+            <path d="M0 335 C150 285 240 360 380 315 C530 268 620 342 800 292 L800 400 L0 400Z" fill="rgba(50,160,155,.72)"/>
+            <path d="M0 355 C180 315 300 390 480 340 C610 304 690 345 800 325 L800 400 L0 400Z" fill="rgba(161,224,213,.65)"/>
+          </svg>
+          <div class="destination-content">
+            <span class="destination-tag">云南 · 多区域、多文化</span>
+            <h2>湖泊、古城、雪山与热带雨林</h2>
+            <p>云南不是一条线路，而是滇西北和滇南两套完全不同的旅行。</p>
+          </div>
+        </article>
+
+        <article class="destination-card cx">
+          <svg class="mountain-art" viewBox="0 0 800 400" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M0 355 L130 205 L220 278 L345 55 L430 245 L555 105 L680 250 L800 145 L800 400 L0 400Z" fill="rgba(33,51,63,.88)"/>
+            <path d="M280 126 L345 55 L393 164 L348 130 Z M515 162 L555 105 L600 183 L558 151 Z M748 196 L800 145 L800 223 Z" fill="rgba(255,255,255,.82)"/>
+            <path d="M0 360 C160 320 260 390 420 345 C560 306 650 359 800 325 L800 400 L0 400Z" fill="rgba(104,132,148,.72)"/>
+          </svg>
+          <div class="destination-content">
+            <span class="destination-tag">川西 · 高原公路环线</span>
+            <h2>雪山、峡谷、草原与藏寨</h2>
+            <p>川西的核心不是城市打卡，而是沿着高原公路不断进入新的地貌。</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="first">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="section-kicker">START HERE</div>
+        <h2 class="section-title">先纠正三个最容易混淆的问题</h2>
+      </div>
+      <div class="cards-3">
+        <article class="info-card">
+          <div class="icon">🗺️</div>
+          <h3>云南不是一条线</h3>
+          <p>大理、丽江、香格里拉属于滇西北；西双版纳在云南最南端，属于另一条滇南线。南北一起玩，需要飞机或很长的陆路转场。</p>
+        </article>
+        <article class="info-card">
+          <div class="icon">🏔️</div>
+          <h3>川西不是一座城</h3>
+          <p>“川西”是四川西部高原山区的统称。小红书里很多名字只是小镇、景区或路边停靠点，所以能在一天里出现好几个。</p>
+        </article>
+        <article class="info-card">
+          <div class="icon">⏳</div>
+          <h3>7天左右 ≠ 什么都能塞</h3>
+          <p>7—9天可以完整走川西小环线，也可以走大理—丽江—香格里拉；但把香格里拉和西双版纳同时深度玩，通常要更长时间。</p>
+        </article>
+      </div>
+      <div class="notice">
+        <strong>最重要的理解：</strong>
+        云南更像“选择一个区域慢慢展开”；川西更像“沿一条环线不断前进”。
+        两者并不是谁景点多谁就更值，而是旅行方式完全不同。
+      </div>
+    </div>
+  </section>
+
+  <section id="yunnan">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="section-kicker">YUNNAN</div>
+        <h2 class="section-title">云南：一个省里装着两种完全不同的旅行</h2>
+        <p class="section-desc">
+          云南西北是高原湖泊、古城、雪山和藏区；云南南部是茶山、热带雨林和傣族文化。
+          先选方向，再谈路线。
+        </p>
+      </div>
+
+      <div class="split">
+        <article class="panel yn">
+          <h3>路线A：滇西北</h3>
+          <p class="subtitle">最适合第一次去，也最适合与川西作比较。</p>
+          <div class="route-line">
+            <span class="route-node">大理</span><span class="route-arrow">→</span>
+            <span class="route-node">丽江</span><span class="route-arrow">→</span>
+            <span class="route-node">香格里拉</span>
+          </div>
+          <div class="definition">
+            <strong>大理：山与湖之间的生活区</strong>
+            <span>苍山在西、洱海在东，中间分布古城、白族村镇和田野。重点不是只逛古城，而是体验湖泊、村庄和山景组合。</span>
+          </div>
+          <div class="definition">
+            <strong>丽江：古城与雪山的连接点</strong>
+            <span>丽江古城最热闹；束河更安静；白沙更像雪山脚下的村镇。玉龙雪山为这条路线加入真正的高山体验。</span>
+          </div>
+          <div class="definition">
+            <strong>香格里拉：进入高原藏区</strong>
+            <span>景观变成草甸、寺院、高原湖泊、森林和藏式古城。海拔更高，旅行节奏也要放慢。</span>
+          </div>
+        </article>
+
+        <article class="panel yn">
+          <h3>路线B：滇南</h3>
+          <p class="subtitle">适合特别喜欢热带生态、植物和傣族文化的人。</p>
+          <div class="route-line">
+            <span class="route-node">昆明</span><span class="route-arrow">→</span>
+            <span class="route-node">普洱</span><span class="route-arrow">→</span>
+            <span class="route-node">西双版纳</span>
+          </div>
+          <div class="definition">
+            <strong>昆明：最方便的集合和交通中心</strong>
+            <span>适合中转、休整和吃云南菜。除非对滇池、石林或城市文化有明确兴趣，不必占用太多天。</span>
+          </div>
+          <div class="definition">
+            <strong>普洱：茶山、森林与慢节奏</strong>
+            <span>不是必须经过的“打卡城市”，而是适合真正对茶文化、山林和安静小城有兴趣的人。</span>
+          </div>
+          <div class="definition">
+            <strong>西双版纳：热带云南</strong>
+            <span>核心是热带植物、雨林、傣族文化、澜沧江河谷和夜间城市氛围，和大理、丽江、香格里拉完全不是一种风景。</span>
+          </div>
+        </article>
+      </div>
+
+      <div class="notice">
+        <strong>为什么很少看到“香格里拉—西双版纳全程自驾线”？</strong>
+        因为它们分别在云南西北和最南端，是两条线路的终点。想在一次旅行中连接，合理方式是
+        “西双版纳玩几天 → 飞机转场 → 丽江/香格里拉”，而不是租一辆车连续纵穿。
+      </div>
+
+      <h3>推荐的8—9天滇西北结构</h3>
+      <div class="timeline yn">
+        <div class="day"><div class="day-num">D1</div><div><h4>大理集合</h4><p>入住古城外围，晚上熟悉环境。抵达时间不一致时，不安排收费景点。</p></div></div>
+        <div class="day"><div class="day-num">D2</div><div><h4>洱海西岸＋喜洲</h4><p>湖边散步或骑行，理解白族村镇和苍山洱海的地理关系。</p></div></div>
+        <div class="day"><div class="day-num">D3</div><div><h4>苍山 / 三塔 / 洱海机动日</h4><p>根据天气二选一，不要一天叠满多个收费景区。</p></div></div>
+        <div class="day"><div class="day-num">D4</div><div><h4>大理 → 丽江</h4><p>下午白沙或束河，晚上丽江古城。双廊可作为途中可删项目。<span class="badge badge-drop">可删</span></p></div></div>
+        <div class="day"><div class="day-num">D5</div><div><h4>玉龙雪山＋蓝月谷</h4><p>提前选择冰川公园、云杉坪或牦牛坪中的一个索道区域。<span class="badge badge-keep">核心</span></p></div></div>
+        <div class="day"><div class="day-num">D6</div><div><h4>丽江 → 香格里拉</h4><p>根据天气和开放情况安排虎跳峡方向，晚上独克宗古城。</p></div></div>
+        <div class="day"><div class="day-num">D7</div><div><h4>松赞林寺＋香格里拉市区</h4><p>寺院、藏式建筑和高原城市体验。</p></div></div>
+        <div class="day"><div class="day-num">D8</div><div><h4>普达措或高原草甸</h4><p>给香格里拉一个完整自然日，体验森林、湖泊与草甸。<span class="badge badge-keep">建议保留</span></p></div></div>
+        <div class="day"><div class="day-num">D9</div><div><h4>返程</h4><p>从香格里拉离开，或搭乘铁路返回丽江后离开。</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="west-sichuan">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="section-kicker">WESTERN SICHUAN</div>
+        <h2 class="section-title">川西：真正的高原公路旅行</h2>
+        <p class="section-desc">
+          经典小环线从成都进入山区，一路经过雪山、藏寨、地质石林、草原和河谷，最后回到成都。
+          地名很多，但大部分在同一条公路逻辑上。
+        </p>
+      </div>
+
+      <div class="panel cx">
+        <h3>经典小环线</h3>
+        <p class="subtitle">最适合7—8天；成都取车、成都还车，交通组织简单。</p>
+        <div class="route-line">
+          <span class="route-node">成都</span><span class="route-arrow">→</span>
+          <span class="route-node">四姑娘山</span><span class="route-arrow">→</span>
+          <span class="route-node">丹巴</span><span class="route-arrow">→</span>
+          <span class="route-node">墨石公园</span><span class="route-arrow">→</span>
+          <span class="route-node">塔公</span><span class="route-arrow">→</span>
+          <span class="route-node">新都桥</span><span class="route-arrow">→</span>
+          <span class="route-node">康定</span><span class="route-arrow">→</span>
+          <span class="route-node">成都</span>
+        </div>
+        <div class="split">
+          <div>
+            <div class="definition">
+              <strong>四姑娘山：不是让普通游客去登顶</strong>
+              <span>常规游客去的是山谷景区。双桥沟以观光车为主，适合完整安排一天，看雪山、森林、溪流和高山湖泊。</span>
+            </div>
+            <div class="definition">
+              <strong>丹巴与甲居藏寨</strong>
+              <span>丹巴是县城，甲居藏寨是山坡上的真实村寨景观，重点看藏式房屋如何散落在山谷和农田之间。</span>
+            </div>
+            <div class="definition">
+              <strong>墨石公园</strong>
+              <span>灰黑色岩体形成的地质景区，通常游览半天，是雪山草原之间非常不同的一段。</span>
+            </div>
+          </div>
+          <div>
+            <div class="definition">
+              <strong>塔公</strong>
+              <span>不是一块单独围起来的草地，而是草原、寺院、小镇、牦牛和远山组合成的高原区域。</span>
+            </div>
+            <div class="definition">
+              <strong>新都桥不是一座桥</strong>
+              <span>它是一座镇及周围的高原河谷风景带。没有统一景区大门，主要体验公路、树林、草地、藏式民居与光线。</span>
+            </div>
+            <div class="definition">
+              <strong>康定</strong>
+              <span>川西重要城市和返程休整点，酒店、餐饮、补给和医疗条件明显好于沿途小镇。</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <h3>推荐的7—8天经典小环线</h3>
+      <div class="timeline cx">
+        <div class="day"><div class="day-num">D1</div><div><h4>成都集合</h4><p>取车、采购、检查车辆和天气，不在到齐当晚直接开进山区。</p></div></div>
+        <div class="day"><div class="day-num">D2</div><div><h4>成都 → 四姑娘山镇</h4><p>以移动和适应海拔为主，抵达后休息，不再强塞景点。</p></div></div>
+        <div class="day"><div class="day-num">D3</div><div><h4>双桥沟全天</h4><p>乘观光车进入山谷，再逐站游览。<span class="badge badge-keep">核心</span></p></div></div>
+        <div class="day"><div class="day-num">D4</div><div><h4>四姑娘山 → 丹巴</h4><p>峡谷公路＋甲居藏寨，下午看村寨和傍晚光线。</p></div></div>
+        <div class="day"><div class="day-num">D5</div><div><h4>丹巴 → 墨石公园 → 塔公 → 新都桥</h4><p>地貌变化最密集的一天；墨石公园或部分塔公停留可根据天气删减。</p></div></div>
+        <div class="day"><div class="day-num">D6</div><div><h4>新都桥周边 → 康定</h4><p>看高原河谷与公路风景，下午进入配套更完整的康定休整。</p></div></div>
+        <div class="day"><div class="day-num">D7</div><div><h4>康定机动日 / 木格措</h4><p>有8天时可留一整天；只有7天则直接返成都。<span class="badge badge-drop">按天数选择</span></p></div></div>
+        <div class="day"><div class="day-num">D8</div><div><h4>康定 → 成都</h4><p>预留山区交通机动时间，不安排紧接着的早班飞机或高铁。</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="compare">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="section-kicker">DETAILED COMPARISON</div>
+        <h2 class="section-title">云南滇西北 vs 川西经典小环线</h2>
+        <p class="section-desc">这是最适合你们当前情况的同口径比较：约7—9天、四人租车、8月出发。</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>比较项目</th><th>云南：大理—丽江—香格里拉</th><th>川西：经典小环线</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>旅行本质</td><td>多个城市与地区串联，城市、人文和自然相结合。</td><td>沿一条高原环线持续前进，驾驶和沿途风景本身就是旅行。</td></tr>
+            <tr><td>核心风景</td><td>洱海、古城、白族村镇、玉龙雪山、高原草甸、寺院和森林。</td><td>雪山、峡谷、藏寨、地质石林、草原、牦牛、寺院和高原公路。</td></tr>
+            <tr><td>视觉冲击</td><td>类型多、层次丰富，整体漂亮且变化明显。</td><td class="strong">晴天时通常更宏大、更有“人在自然里很小”的震撼感。</td></tr>
+            <tr><td>人文内容</td><td class="yes">白族、纳西族、藏族文化连续变化，古城与村镇较多。</td><td>以嘉绒藏寨、康巴藏区、寺院和高原小镇为主。</td></tr>
+            <tr><td>夜间活动</td><td class="yes">大理、丽江有古城、餐馆、咖啡馆和夜间散步。</td><td>沿途小镇夜间活动较少，主要用于吃饭和休息。</td></tr>
+            <tr><td>地点数量</td><td>大理、丽江、香格里拉是三个真正需要停留的地区。</td><td>地名更多，但部分只是半天景点或途中停留点。</td></tr>
+            <tr><td>路线形状</td><td>单向向西北延伸，需要考虑异地还车或铁路衔接。</td><td class="yes">成都出发并回到成都，是天然环线。</td></tr>
+            <tr><td>每日驾驶</td><td>短途与中途结合，大理和丽江阶段下车游玩的时间更多。</td><td>驾驶占比更高，部分日子要连续跑山路并多次停车。</td></tr>
+            <tr><td>驾驶难度</td><td>前半段中等，丽江到香格里拉以后山路和海拔压力上升。</td><td class="strong">整体中等偏高，连续弯道、长坡、大雾和雨季道路更考验判断。</td></tr>
+            <tr><td>住宿更换</td><td>通常每1—2天换一次。</td><td>除四姑娘山可能连住外，基本每天换。</td></tr>
+            <tr><td>自由活动</td><td class="yes">大理和丽江可分开逛、休息或吃饭。</td><td>四个人和车辆绑定更强，大多数时间共同移动。</td></tr>
+            <tr><td>海拔</td><td>逐渐升高，主要压力集中在玉龙雪山和香格里拉。</td><td class="strong">连续多天处于高海拔，住宿、游览和驾驶都可能受影响。</td></tr>
+            <tr><td>体力消耗</td><td>主要来自换城市、步行和个别高海拔景区。</td><td>来自海拔、频繁换住宿和连续驾驶，即使徒步不多也会累。</td></tr>
+            <tr><td>8月下雨</td><td>可能影响索道、雪山能见度和湖边活动，但古城、村镇可替代。</td><td>除了看不到雪山，还可能影响山路通行时间和后续住宿安排。</td></tr>
+            <tr><td>抗天气能力</td><td class="yes">较强：当天可以改古城、村镇、餐馆或城市活动。</td><td>较弱：核心体验高度依赖户外景色和道路条件。</td></tr>
+            <tr><td>情侣氛围</td><td class="yes">湖边、古城、咖啡馆和夜间活动更有约会感。</td><td>更偏四人团队共同完成公路旅行，适合拍自然大片。</td></tr>
+            <tr><td>最突出的优点</td><td>内容多样、体验丰富、天气不好也有替代方案。</td><td>环线自然、雪山草原密度高、公路旅行感完整。</td></tr>
+            <tr><td>最明显的缺点</td><td>7—9天三地仍会偏紧，异地还车与返程需要设计。</td><td>高海拔持续、驾驶更累、8月天气可能牵动整条路线。</td></tr>
+            <tr><td>最适合谁</td><td>既想看自然，也在意古城、文化、吃饭和晚上活动的人。</td><td>把雪山、草原、峡谷和驾驶过程放在第一位的人。</td></tr>
+            <tr><td>旅行后的典型感受</td><td>“内容很丰富，每个地方还想多留一天。”</td><td>“风景很震撼，但这趟真的比想象中累。”</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="glossary">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="section-kicker">GLOSSARY</div>
+        <h2 class="section-title">陌生词汇，用人话解释</h2>
+      </div>
+      <details><summary>“沟”到底是什么？例如双桥沟、长坪沟</summary><p>在川西景区语境中，“沟”通常指由山脉夹出的长条山谷，不是排水沟。谷中会分布河流、森林、草地和雪山观景点。</p></details>
+      <details><summary>“坪”是什么？例如云杉坪、牦牛坪</summary><p>通常指山地或高原中相对平缓、开阔的草甸或台地。云杉坪是森林包围的草甸，牦牛坪则更开阔。</p></details>
+      <details><summary>“措”是什么？</summary><p>在藏语地名中常表示湖泊，因此看到“某某措”，通常可以先理解为某个高原湖泊。</p></details>
+      <details><summary>“藏寨”与“古镇”有什么不同？</summary><p>藏寨多为仍在生活使用的村寨，房屋散落在山坡或山谷；古镇通常街巷更集中，旅游商业和餐饮也更成熟。</p></details>
+      <details><summary>“小环线”是什么意思？</summary><p>从同一个大城市出发，沿不同道路绕一圈再回到出发点。川西小环线一般成都取车、成都还车，不用走大量回头路。</p></details>
+      <details><summary>“高反”只是头疼吗？</summary><p>高原反应可能表现为头痛、乏力、睡不好、恶心或气喘。旅行安排应逐渐升高、放慢速度；明显不适时停止继续升高并及时求助。</p></details>
+      <details><summary>为什么小红书一天能写五六个地名？</summary><p>因为其中可能只有一个是完整景区，其他是沿途小镇、观景区域或午餐点。判断路线时要看驾驶时间和住宿位置，不要只数地名。</p></details>
+    </div>
+  </section>
+
+  <section id="decision">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="section-kicker">DECISION</div>
+        <h2 class="section-title">最后怎么选：不要问“哪里更美”，要问“想怎么旅行”</h2>
+      </div>
+
+      <div class="decision-grid">
+        <article class="decision-card">
+          <h3 style="color:var(--yn)">选择云南，假如你们更想要</h3>
+          <ul>
+            <li>湖泊、古城、雪山和民族文化同时出现；</li>
+            <li>晚上还能逛街、吃饭、喝咖啡；</li>
+            <li>两对情侣偶尔分开活动；</li>
+            <li>雨天仍然有可替换的内容；</li>
+            <li>驾驶只是交通，而不是每天的主角。</li>
+          </ul>
+          <strong>推荐路线：</strong>大理—丽江—香格里拉，8—9天更完整。
+        </article>
+
+        <article class="decision-card">
+          <h3 style="color:var(--cx)">选择川西，假如你们更想要</h3>
+          <ul>
+            <li>雪山、草原、峡谷和牦牛占据大部分旅行；</li>
+            <li>真正完成一次四人高原公路环线；</li>
+            <li>愿意早起、每天换住宿和连续开山路；</li>
+            <li>至少两人能稳定轮换驾驶；</li>
+            <li>接受8月天气导致删景点或临时改线。</li>
+          </ul>
+          <strong>推荐路线：</strong>成都—四姑娘山—丹巴—塔公—新都桥—康定，7—8天。
+        </article>
+      </div>
+
+      <div class="quiz">
+        <h3>四人快速投票器</h3>
+        <p>每个人依次点更符合自己的选项。网页会根据已选择的答案给出倾向。</p>
+        <div class="quiz-options" id="quizOptions">
+          <button data-side="yn">我更在意古城、湖泊、文化和晚上活动</button>
+          <button data-side="cx">我更在意雪山、草原、峡谷和公路大片</button>
+          <button data-side="yn">下雨时，我希望还能有很多替代活动</button>
+          <button data-side="cx">即使比较累，我也愿意换取更强自然冲击</button>
+          <button data-side="yn">我不想每天都整理行李、长时间坐车</button>
+          <button data-side="cx">我喜欢每天向前走、每晚住一个新地方</button>
+          <button data-side="yn">我希望两对情侣能有一些自由活动时间</button>
+          <button data-side="cx">我更喜欢四个人全程绑定完成一条环线</button>
+        </div>
+        <div id="result">尚未选择。建议四个人轮流完成投票。</div>
+        <button class="btn btn-light" style="margin-top:14px" onclick="resetQuiz()">清空重新投票</button>
+      </div>
+
+      <div class="notice">
+        <strong>本页给出的中性判断：</strong>
+        想要“丰富、灵活、城市与自然兼顾”，云南更合适；
+        想要“环线、震撼、公路与高原”，川西更合适。
+        你们没有必要为了地点数量强行把香格里拉和西双版纳塞进同一趟。
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="section-head">
+        <div class="section-kicker">BEFORE BOOKING</div>
+        <h2 class="section-title">现在不要急着订全部不可退项目</h2>
+      </div>
+      <div class="cards-3">
+        <article class="info-card"><div class="icon">1️⃣</div><h3>先四人投票</h3><p>先在“滇西北”和“川西小环线”中选方向，不要同时研究云南南北两条线和川西十几条路线。</p></article>
+        <article class="info-card"><div class="icon">2️⃣</div><h3>再确认进出城市</h3><p>云南重点核算大理进、香格里拉出；川西重点核算成都往返。大交通常常决定最终路线是否顺畅。</p></article>
+        <article class="info-card"><div class="icon">3️⃣</div><h3>临近出发再查实时信息</h3><p>8月出发前一周重点查看天气、道路、景区开放和预约政策。山地行程必须保留可删项目。</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap sources">
+      <h2>信息来源与时效说明</h2>
+      <p>网页制作于2026年7月20日。路线驾驶时间为正常天气下的规划区间，不等同于实时导航；8月出发前请再次核对。</p>
+      <ol>
+        <li><a href="https://www.sgns.cn/play" target="_blank" rel="noopener">四姑娘山景区官方网站：景区线路、游览方式与票务说明</a></li>
+        <li><a href="https://www.sgns.cn/understand/sqg" target="_blank" rel="noopener">四姑娘山双桥沟官方介绍：建议乘观光车、安排一天游览</a></li>
+        <li><a href="https://www.sgns.cn/info/notice" target="_blank" rel="noopener">四姑娘山景区公告：预约、开放区域及临时调整</a></li>
+        <li><a href="https://www.lijiang.cn/article/167628.html" target="_blank" rel="noopener">玉龙雪山2026年游览提示：三条索道及提前实名预约</a></li>
+        <li><a href="https://www.lijiang.cn/article/164982.html" target="_blank" rel="noopener">玉龙雪山2026年票务与自驾换乘提示</a></li>
+        <li><a href="https://www.xtbg.ac.cn/" target="_blank" rel="noopener">中国科学院西双版纳热带植物园官方网站</a></li>
+      </ol>
+      <p>本页不代替景区、交警、气象和应急部门的实时公告。遇到强降雨、道路管制或身体明显不适时，应主动缩短或改变路线。</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="print-note">提示：这是为四人旅行讨论制作的离线网页，可打印或保存为PDF。</p>
+    <p>云南还是川西？四人自驾旅行决策指南 · 单文件离线版</p>
+  </div>
+</footer>
+
+<script>
+  function copySummary(){
+    const text = `我们计划8月10日前后、四人租车、约7—9天。
+候选1：云南滇西北——大理、丽江、香格里拉。优点是湖泊、古城、雪山和民族文化丰富，雨天替代多，晚上活动多；缺点是单向路线和异地还车更麻烦。
+候选2：川西小环线——成都、四姑娘山、丹巴、墨石公园、塔公、新都桥、康定。优点是环线顺、雪山草原密集、公路旅行感强；缺点是高海拔持续、山路驾驶和8月天气风险更高。
+一句话：想丰富灵活选云南，想震撼公路环线选川西。`;
+    navigator.clipboard.writeText(text).then(
+      ()=>alert("摘要已复制，可以粘贴到群聊。"),
+      ()=>alert("浏览器未允许复制，请手动选择页面文字。")
+    );
+  }
+  const buttons=[...document.querySelectorAll("#quizOptions button")];
+  function updateResult(){
+    let yn=0,cx=0;
+    buttons.forEach(b=>{
+      if(b.classList.contains("active")){
+        b.dataset.side==="yn" ? yn++ : cx++;
+      }
+    });
+    const box=document.getElementById("result");
+    if(yn===0 && cx===0){box.textContent="尚未选择。建议四个人轮流完成投票。";return;}
+    if(yn===cx){box.textContent=`云南 ${yn} 票，川西 ${cx} 票：目前持平。重点讨论“是否愿意持续高海拔和每天换住宿”。`;return;}
+    if(yn>cx){box.textContent=`云南 ${yn} 票，川西 ${cx} 票：目前更倾向云南滇西北线。`;return;}
+    box.textContent=`云南 ${yn} 票，川西 ${cx} 票：目前更倾向川西经典小环线。`;
+  }
+  buttons.forEach(b=>b.addEventListener("click",()=>{b.classList.toggle("active");updateResult();}));
+  function resetQuiz(){buttons.forEach(b=>b.classList.remove("active"));updateResult();}
+</script>
+</body>
+</html>
